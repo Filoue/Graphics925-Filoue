@@ -1,0 +1,29 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.cmakePath": "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "cmake.useVsDeveloperEnvironment": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.buildBeforeRun": true,
+  "cmake.configureEnvironment": {
+    "VCPKG_ROOT": "C:/vcpkg"
+  },
+  "terminal.integrated.defaultProfile.windows": "Graphics925 ARM64 Developer PowerShell",
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin;C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja;${env:PATH}",
+    "VCPKG_ROOT": "C:\\vcpkg"
+  },
+  "terminal.integrated.profiles.windows": {
+    "Graphics925 ARM64 Developer PowerShell": {
+      "path": "${env:windir}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoExit",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& { . 'C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\Tools\\Launch-VsDevShell.ps1' -Latest -Arch arm64 -HostArch arm64 -NoLogo; $env:VCPKG_ROOT = 'C:\\vcpkg' }"
+      ],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

@@ -18,12 +18,12 @@ development machine (2026-11-23):
 
 | Component | Version | Notes |
 |---|---|---|
-| OS | Windows 10/11 x64 | The only supported platform. |
+| OS | Windows 11 ARM64 | Tested on NVIDIA RTX Spark N1X. |
 | Visual Studio | Community 2026, **18.12** | Workload *Desktop development with C++*. Gives MSVC, CMake and Ninja. |
 | MSVC toolset | **14.52** | |
 | CMake | **4.2 or 4.3** (4.3.1 here) | CMake 4.4 also works. Older ones cannot do `import std`. |
 | Generator | **Ninja Multi-Config** (Ninja 1.13.2) | Set by the presets. The Visual Studio generator cannot build modules with `import std`. |
-| IDE | CLion (its bundled CMake must be 4.2+), or a VS x64 Native Tools prompt | Visual Studio itself cannot open this project (generator above). |
+| IDE | CLion (its bundled CMake must be 4.2+), or the VS ARM64 Developer PowerShell | Visual Studio itself cannot open this project (generator above). |
 | Vulkan SDK | **1.4.357.0** or newer | Provides slangc (2026.13 minimum), which compiles the shaders, and the validation layers. |
 | vcpkg | any recent checkout | `VCPKG_ROOT` must point to it. |
 | GPU driver | **latest** from NVIDIA / AMD / Intel | RomulanLib needs Vulkan 1.4 and recent extensions (shader objects, descriptor heap). If your GPU cannot run it, the program shows a message box listing what is missing. Update the driver first. |
@@ -48,25 +48,59 @@ development machine (2026-11-23):
 ## Build and run
 
 **CLion**: *Settings > Build, Execution, Deployment > Toolchains*: put the
-**Visual Studio** toolchain first. Open the folder. CLion lists three profiles:
+**Visual Studio** toolchain first. Open the folder and choose a profile:
 
 | Profile | Build folder | Use it for |
 |---|---|---|
-| **Debug** | `cmake-build-debug` | everyday work; Vulkan validation layers on |
-| **Release** | `cmake-build-release` | the optimised build |
-| **Profiling** | `cmake-build-profiling` | measuring with Tracy |
+| **Debug (ARM64)** | `cmake-build-vscode-arm64-debug` | native build; Vulkan validation layers on |
 
-Pick **Debug**, build and run `samples`.
+Pick **Debug (ARM64)**, then choose **Graphics925: Hello Triangle** in the run
+configurations and press **Play**. CLion builds the `samples` target first and
+starts `hello_triangle` from the project root, where the staged shaders and
+assets can be found. To open the sample browser instead, remove
+`--sample hello_triangle` from that run configuration's program arguments.
+
+**Visual Studio Code**: install the *CMake Tools* and *C/C++* extensions, then
+open this folder. In the CMake sidebar or Command Palette, select the
+**Debug (ARM64)** configure and build presets.
+Choose **Run and Debug > Graphics925: Hello Triangle** (or press F5); VS Code
+builds the active preset before launching `hello_triangle`. To return to the
+sample browser, remove `--sample hello_triangle` from `.vscode/launch.json`.
+The workspace setting in `.vscode/settings.json` points `VCPKG_ROOT` to
+`C:/vcpkg`; change it there if vcpkg is installed elsewhere. The integrated
+terminal opens as **Graphics925 ARM64 Developer PowerShell**, which loads the
+Visual Studio CMake, Ninja and MSVC tools. If a terminal was already open,
+create a new one to use this profile. CMake Tools is pinned to Visual Studio's
+CMake 4.3.1 because CMake 4.5 is not yet supported by RomulanLib's `import std`
+configuration.
+
+The preset installs the manifest's existing ARM64 libraries and passes
+vcpkg's `--allow-unsupported`
+because Tracy does not officially support Windows ARM64; profiling remains
+off. This native build was tested on the RTX Spark N1X: the 200-frame
+Hello Triangle test completed in 3.7 seconds.
 
 **The first configure installs the libraries with vcpkg and takes 15-30
 minutes.** Do it before class. Later configures take seconds.
 
-**Command line**: in a *x64 Native Tools Command Prompt for VS 2026*:
+**Command line**: in the **Graphics925 ARM64 Developer PowerShell** terminal:
 
-```bash
-cmake --preset debug
-cmake --build --preset debug
-cmake-build-debug\Debug\samples.exe
+Visual Studio may replace `VCPKG_ROOT` while its Developer Shell starts. The
+workspace terminal profile restores it to `C:\vcpkg` afterward. If you start
+the Developer Shell manually, set `VCPKG_ROOT` only after loading it:
+
+```powershell
+. 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\Launch-VsDevShell.ps1' -Latest -Arch arm64 -HostArch arm64 -NoLogo
+$env:VCPKG_ROOT = 'C:\vcpkg'
+```
+
+Close and reopen any terminal that was already running before using the
+updated profile.
+
+```powershell
+cmake --preset arm64-debug
+cmake --build --preset arm64-debug --target samples
+.\cmake-build-vscode-arm64-debug\Debug\samples.exe
 ```
 
 `samples.exe` options:

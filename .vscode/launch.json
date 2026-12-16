@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+  
+    {
+      "name": "Graphics925: Hello Triangle",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${command:cmake.launchTargetPath}",
+      "args": [
+        "--sample",
+        "hello_triangle"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

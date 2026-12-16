@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Graphics925: Hello Triangle" type="CMakeRunConfiguration" factoryName="Application">
+    <option name="TARGET_NAME" value="samples" />
+    <option name="PROJECT_NAME" value="Graphics925" />
+    <option name="CONFIG_NAME" value="Debug" />
+    <option name="PROGRAM_PARAMETERS" value="--sample hello_triangle" />
+    <option name="WORKING_DIR" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="CMakeBuildTask" enabled="true" />
+    </method>
+  </configuration>
+</component>
