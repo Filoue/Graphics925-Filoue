@@ -1,4 +1,4 @@
-// cube.slang - Vertex pulling for 36 vertices, with one color per cube face.
+// cube.slang - Deux cubes en pur shader sans modifier CubeDrawData
 
 import romulan.heap;
 
@@ -26,12 +26,8 @@ static const float3 kPositions[36] = {
 };
 
 static const float3 kColors[6] = {
-  float3(0.9, 0.2, 0.2),
-  float3(0.2, 0.9, 0.2),
-  float3(0.2, 0.4, 0.9),
-  float3(0.9, 0.7, 0.2),
-  float3(0.8, 0.2, 0.8),
-  float3(0.2, 0.8, 0.8)
+  float3(1.0, 0.0, 0.0), float3(0.0, 1.0, 0.0), float3(0.0, 0.0, 1.0),
+  float3(1.0, 1.0, 0.0), float3(1.0, 0.0, 1.0), float3(0.0, 1.0, 1.0)
 };
 
 static const float2 kFaceUvs[6] = {
@@ -45,12 +41,24 @@ struct VSOutput {
   float2 uv : TEXCOORD0;
 };
 
-[shader("vertex")] VSOutput VertexMain(uint vertex_index : SV_VulkanVertexID) {
+[shader("vertex")] VSOutput VertexMain(uint vertex_index : SV_VertexID) {
   VSOutput output;
-  output.position =
-      mul(cube.model_view_projection, float4(kPositions[vertex_index], 1.0));
-  output.color = kColors[vertex_index / 6];
-  output.uv = kFaceUvs[vertex_index % 6];
+
+  // Si vertex_index >= 36 (ex: draw(72)), on passe sur le 2e cube décalé en X
+  bool is_second_cube = vertex_index >= 36;
+  uint local_idx = vertex_index % 36;
+
+  float3 pos = kPositions[local_idx];
+  float3 col = kColors[local_idx / 6];
+
+  if (is_second_cube) {
+    pos.x += 3.0;
+    col = float3(1.0) - col;
+  }
+
+  output.position = mul(cube.model_view_projection, float4(pos, 1.0));
+  output.color = col;
+  output.uv = kFaceUvs[local_idx % 6];
   return output;
 }
 

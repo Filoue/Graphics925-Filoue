@@ -47,7 +47,7 @@ namespace samples {
 
 namespace {
 
-constexpr std::string_view kCubeTexturePath = "./assets/cube_texture.png";
+constexpr std::string_view kCubeTexturePath = "data/cube_texture.png";
 
 struct CubeDrawData {
   glm::mat4 model_view_projection;
@@ -157,7 +157,7 @@ void Cube::Draw(vk::CommandBuffer cmd) {
       .sampler_index = sampler_index_,
   };
   romulan::PushData(cmd, draw_data);
-  cmd.draw(/*vertexCount=*/36, /*instanceCount=*/1, /*firstVertex=*/0,
+  cmd.draw(/*vertexCount=*/72, /*instanceCount=*/1, /*firstVertex=*/0,
            /*firstInstance=*/0);
 }
 
